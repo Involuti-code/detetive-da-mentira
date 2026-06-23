@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detetive da Mentira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🔍</span>
+        <div>
+          <h1>Detetive da Mentira</h1>
+          <p>Interrogatório virtual com IA</p>
+        </div>
+      </div>
+      <div class="header-meta" id="llm-status">
+        <span class="status-dot"></span>
+        <span>Conectando...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- TELA: SELEÇÃO DE CASOS -->
+    <section id="screen-cases" class="screen active">
+      <div class="screen-header">
+        <h2>Arquivo de Casos</h2>
+        <p>Escolha um caso, interrogue o suspeito e descubra a verdade.</p>
+      </div>
+      <div id="cases-grid" class="cases-grid"></div>
+    </section>
+
+    <!-- TELA: BRIEFING -->
+    <section id="screen-briefing" class="screen">
+      <button class="btn-back" id="btn-back-cases">← Voltar aos casos</button>
+      <div class="briefing-card" id="briefing-content"></div>
+      <button class="btn-primary btn-large" id="btn-start-interrogation">
+        Iniciar Interrogatório
+      </button>
+    </section>
+
+    <!-- TELA: INTERROGATÓRIO -->
+    <section id="screen-interrogation" class="screen">
+      <div class="interrogation-layout">
+        <aside class="sidebar">
+          <div class="case-info" id="case-info-panel"></div>
+          <div class="hints-panel">
+            <h3>Dicas do Inspetor</h3>
+            <ul id="hints-list"></ul>
+          </div>
+          <div class="notes-panel">
+            <h3>Anotações</h3>
+            <textarea id="notes-area" placeholder="Anote inconsistências, horários, detalhes suspeitos..."></textarea>
+            <button class="btn-secondary btn-small" id="btn-save-notes">Salvar notas</button>
+          </div>
+        </aside>
+
+        <div class="chat-area">
+          <div class="chat-header">
+            <div>
+              <h2 id="suspect-name">Suspeito</h2>
+              <span class="badge-live">INTERROGATÓRIO AO VIVO</span>
+            </div>
+            <button class="btn-accent" id="btn-accuse">Fazer Acusação Final</button>
+          </div>
+          <div class="chat-messages" id="chat-messages"></div>
+          <form class="chat-input" id="chat-form">
+            <input
+              type="text"
+              id="chat-input"
+              placeholder="Faça sua pergunta ao suspeito..."
+              autocomplete="off"
+              maxlength="2000"
+            />
+            <button type="submit" class="btn-primary" id="btn-send">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA: ACUSAÇÃO -->
+    <section id="screen-accusation" class="screen">
+      <div class="accusation-card">
+        <h2>Acusação Final</h2>
+        <p>Apresente sua conclusão: o suspeito é culpado ou inocente? O que aconteceu? Quais evidências?</p>
+        <textarea
+          id="accusation-text"
+          placeholder="Ex: Carlos é culpado. Ele roubou o relógio às 21:45 usando cópia da chave do escritório. Negou estar no 3º andar, mas as câmeras mostram que ele saiu do escritório às 21:52. Motivo: dívidas de apostas..."
+          rows="8"
+        ></textarea>
+        <div class="accusation-actions">
+          <button class="btn-secondary" id="btn-back-interrogation">Voltar ao interrogatório</button>
+          <button class="btn-primary btn-large" id="btn-submit-verdict">Enviar ao Juiz IA</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA: VEREDITO -->
+    <section id="screen-verdict" class="screen">
+      <div class="verdict-card" id="verdict-content"></div>
+      <div class="verdict-actions">
+        <button class="btn-primary" id="btn-new-case">Novo Caso</button>
+        <button class="btn-secondary" id="btn-review-chat">Rever Interrogatório</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="loading-overlay" id="loading">
+    <div class="loading-spinner"></div>
+    <p id="loading-text">Processando...</p>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
